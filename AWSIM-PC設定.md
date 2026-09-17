@@ -1,10 +1,10 @@
 
-## 基本設定
+## 基本情報とAutoware PCの設定
 
 https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/competition/sim-finals-pc.html#byod
 
 
-## AWSIM  PC
+## AWSIM PC
 
 ###ネットワーク設定
 
