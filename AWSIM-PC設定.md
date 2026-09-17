@@ -35,7 +35,14 @@ sudo iptables -I FORWARD -i "$IF_INTERNET" -o "$IF_LOCAL" -m conntrack --ctstate
 ### ROS2設定
 
 - cyclonedds.xmlにインターフェイス指定を追加する
-    - enx3c18a059f0d4は環境によって調整
+
+```
+IF_LOCAL=enx3c18a059f0d4    # 要変更
+cd ~/aichallenge-racingkart/
+./setup.bash network if $IF_LOCAL
+```
+
+または、下記ファイルを直接編集する
 
 ```
 # ホストのcyclonedds.xml
