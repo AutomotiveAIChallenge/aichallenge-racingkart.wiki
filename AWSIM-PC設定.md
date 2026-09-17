@@ -6,7 +6,17 @@ https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/com
 
 ## AWSIM PC
 
-###ネットワーク設定
+- `~/.bashrc` でROS2の設定をしていたら無効にする（たとえば、以下の設定）
+
+```
+ROS_DOMAIN_ID
+ROS_LOCALHOST_ONLY
+RMW_IMPLEMENTATION
+CYCLONEDDS_URI
+```
+
+
+### ネットワーク設定
 
 - 「NAT＋転送の許可」はクライアントPCでping 8.8.8.8に失敗したらやる。この場合起動するたびに必要
 
