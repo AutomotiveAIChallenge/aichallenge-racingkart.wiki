@@ -6,7 +6,7 @@ https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/com
 
 ## AWSIM PC
 
-- `~/.bashrc` でROS2の設定をしていたら無効にする（たとえば、以下の設定）
+- `~/.bashrc` でROS2の設定をしていたら無効にする（たとえば、以下の環境変数が設定されていたらコメントアウトする）
 
 ```
 ROS_DOMAIN_ID
