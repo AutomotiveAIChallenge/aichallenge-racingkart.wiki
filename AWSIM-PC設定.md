@@ -29,7 +29,7 @@ sudo nmcli connection up "$NAME_LOCAL"
 # NAT＋転送の許可（Dockerが FORWARD を DROP にしているため必須）
 sudo iptables -t nat -A POSTROUTING -s 192.168.10.0/24 ! -o "$IF_LOCAL" -j MASQUERADE
 sudo iptables -I FORWARD -i "$IF_LOCAL" -o "$IF_INTERNET" -j ACCEPT
-sudo iptables -I FORWARD -i "$IF_INTERNET" -o "IF_LOCAL" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -I FORWARD -i "$IF_INTERNET" -o "$IF_LOCAL" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 ```
 
 ### ROS2設定
