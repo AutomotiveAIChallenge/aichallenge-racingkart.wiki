@@ -1,12 +1,11 @@
-
 ## 基本情報とAutoware PCの設定
 
 https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/competition/sim-finals-pc.html#byod
 
 
-## AWSIM PC
+## AWSIM PCの設定
 
-- `~/.bashrc` でROS2の設定をしていたら無効にする（たとえば、以下の環境変数が設定されていたらコメントアウトする）
+- `~/.bashrc` でROS2の設定をしていたら無効にします（たとえば、以下の環境変数が設定されていたらコメントアウトする）
 
 ```
 ROS_DOMAIN_ID
@@ -18,7 +17,9 @@ CYCLONEDDS_URI
 
 ### ネットワーク設定
 
-- 「NAT＋転送の許可」はクライアントPCでping 8.8.8.8に失敗したらやる。この場合起動するたびに必要
+- AWSIM PCはインターネットに接続されているネットワークインターフェイス（ `IF_INTERNET` ) と、スイッチングハブ経由でAutoware PCに接続されているインターフェイス（ `IF_LOCAL` ) の2つのネットワークインターフェイスを持ちます
+- `IF_INTERNET` によるインターネット接続を `IF_LOCAL` に共有します
+- 「NAT＋転送の許可」はクライアントPCでping 8.8.8.8に失敗したら行います。起動するたびに必要になる可能性があります
 
 ```
 # nmcli -t -f NAME,DEVICE,TYPE connection show
@@ -44,7 +45,7 @@ sudo iptables -I FORWARD -i "$IF_INTERNET" -o "$IF_LOCAL" -m conntrack --ctstate
 
 ### ROS2設定
 
-- cyclonedds.xmlにインターフェイス指定を追加する
+- cyclonedds.xmlにインターフェイス指定を追加します
 
 ```
 IF_LOCAL=enx3c18a059f0d4    # 要変更
@@ -52,10 +53,10 @@ cd ~/aichallenge-racingkart/
 ./setup.bash network if $IF_LOCAL
 ```
 
-または、下記ファイルを直接編集する
+または、下記ファイルを直接編集します
 
 ```
-# ホストのcyclonedds.xml
+# ホストのcyclonedds.xml（ホスト側でROS 2 が無効であれば不要）
 <NetworkInterface autodetermine="false" name="enx3c18a059f0d4" priority="default" multicast="default" />
 
 # ~/aichallenge-racingkart/vehicle/cyclonedds.xml
