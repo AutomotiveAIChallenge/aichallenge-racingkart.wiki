@@ -1,1 +1,48 @@
-あ
+
+## 基本設定
+
+https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/competition/sim-finals-pc.html#byod
+
+
+## AWSIM  PC
+
+###ネットワーク設定
+
+- 「NAT＋転送の許可」はクライアントPCでping 8.8.8.8に失敗したらやる。この場合起動するたびに必要
+
+```
+# nmcli -t -f NAME,DEVICE,TYPE connection show
+
+IF_INTERNET=wlo1    # 要変更
+IF_LOCAL=enp44s0    # 要変更
+NAME_LOCAL=$(nmcli -g GENERAL.CONNECTION dev show "$IF_LOCAL")
+echo $NAME_LOCAL
+
+sudo nmcli connection modify "$NAME_LOCAL" \
+    ipv4.method shared \
+    ipv4.addresses 192.168.10.1/24 \
+    ipv6.method ignore
+
+# 反映（有線を張り直す）
+sudo nmcli connection up "$NAME_LOCAL"
+
+# NAT＋転送の許可（Dockerが FORWARD を DROP にしているため必須）
+sudo iptables -t nat -A POSTROUTING -s 192.168.10.0/24 ! -o $IF_LOCAL -j MASQUERADE
+sudo iptables -I FORWARD -i "$IF_LOCAL" -o $IF_INTERNET -j ACCEPT
+sudo iptables -I FORWARD -i "$IF_INTERNET" -o "IF_LOCAL" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+```
+
+###ROS2設定
+
+- cyclonedds.xmlにインターフェイス指定を追加する
+    - enx3c18a059f0d4は環境によって調整
+
+```
+# ホストのcyclonedds.xml
+<NetworkInterface autodetermine="false" name="enx3c18a059f0d4" priority="default" multicast="default" />
+
+# ~/aichallenge-racingkart/vehicle/cyclonedds.xml
+<NetworkInterface autodetermine="false" name="enx3c18a059f0d4" priority="default" multicast="default" />
+```
+
+
